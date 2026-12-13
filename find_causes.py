@@ -4,9 +4,12 @@ Cause rule: the earliest failing upstream service beats the loudest one. Follow
 upstream_service back to a service with no upstream, and count early WARN lines
 as signs of failure (INFO lines are not failures, even with an error code).
 
-Each outage's log lines go to the model named by OPENROUTER_MODEL in .env, which
-must be a free model (its id ends in ":free"). The key is read from
-OPENROUTER_API_KEY in .env (or the environment) and is never printed or written.
+Each outage's log lines go to the model named by the OPENROUTER_MODEL setting
+(environment variable, or .env), which must be a free model (its id ends in
+":free"). There is no built-in default model. The key is read from the
+OPENROUTER_API_KEY environment variable (or .env) and is never printed or written.
+Each model call has one overall deadline, PAGER_DEADLINE_SECONDS (default 45),
+covering every retry, backoff wait and the response download.
 The script also works the rule out itself and warns when the model disagrees.
 
 Writes one row per outage: outage_id, city, cause_service, reason.
@@ -27,7 +30,7 @@ from datetime import datetime
 from pathlib import Path
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_MODEL = "nvidia/nemotron-3.5-lightning:free"
+DEFAULT_DEADLINE_SECONDS = 45
 FAILURE_SEVERITIES = {"WARN", "ERROR", "FATAL"}
 PICK_FIELDS = ["outage_id", "city", "cause_service", "reason"]
 LOG_FIELDS = [
@@ -150,7 +153,43 @@ def ssl_context():
     return context
 
 
-def ask_model(api_key, model, outage_id, city, rows, attempts=4):
+class SettingsError(ValueError):
+    """A missing or invalid setting (key, model or deadline)."""
+
+
+def deadline_seconds():
+    raw = os.environ.get("PAGER_DEADLINE_SECONDS", "").strip()
+    if not raw:
+        return DEFAULT_DEADLINE_SECONDS
+    try:
+        value = float(raw)
+    except ValueError:
+        raise SettingsError(f"PAGER_DEADLINE_SECONDS must be a number of seconds, got {raw!r}")
+    if value <= 0:
+        raise SettingsError(f"PAGER_DEADLINE_SECONDS must be above 0, got {raw!r}")
+    return value
+
+
+def _read_before(response, end):
+    """Read the whole response body, giving up once the deadline passes.
+
+    OpenRouter keeps slow requests alive by sending whitespace while the model works,
+    so a socket timeout alone never fires; this checks the clock between chunks.
+    """
+    chunks = []
+    while True:
+        if time.monotonic() >= end:
+            raise TimeoutError("deadline reached while waiting for the model's answer")
+        chunk = response.read1(65536) if hasattr(response, "read1") else response.read(65536)
+        if not chunk:
+            return b"".join(chunks)
+        chunks.append(chunk)
+
+
+def ask_model(api_key, model, outage_id, city, rows, attempts=4, deadline=None):
+    """Ask the model for the cause; every attempt, wait and download fits inside one deadline."""
+    deadline = deadline_seconds() if deadline is None else deadline
+    end = time.monotonic() + deadline
     body = json.dumps({
         "model": model,
         "temperature": 0,
@@ -171,18 +210,24 @@ def ask_model(api_key, model, outage_id, city, rows, attempts=4):
     last_error = None
     for attempt in range(attempts):
         if attempt:
-            time.sleep(min(5 * 2 ** (attempt - 1), 30))
+            wait = min(5 * 2 ** (attempt - 1), 30)
+            if time.monotonic() + wait + 1 >= end:
+                break  # no time left for another try
+            time.sleep(wait)
+        remaining = end - time.monotonic()
+        if remaining < 1:
+            break
         try:
-            with urllib.request.urlopen(request, timeout=120, context=ssl_context()) as response:
-                payload = json.load(response)
+            with urllib.request.urlopen(request, timeout=remaining, context=ssl_context()) as response:
+                payload = json.loads(_read_before(response, end))
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:300]
             last_error = f"HTTP {e.code}: {detail}"
             if e.code in (401, 402, 403, 404):
                 break  # bad key, no credit or unknown model: retrying will not help
             continue
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
-            last_error = str(e)
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as e:
+            last_error = str(e) or type(e).__name__
             continue
         if "error" in payload:
             last_error = f"OpenRouter error: {payload['error']}"
@@ -192,6 +237,8 @@ def ask_model(api_key, model, outage_id, city, rows, attempts=4):
         if answer:
             return answer
         last_error = f"no JSON answer in model reply: {content[:200]!r}"
+    if time.monotonic() >= end - 1:
+        last_error = f"no answer within the {deadline:g} s deadline (last problem: {last_error or 'none'})"
     raise RuntimeError(f"{outage_id}: {last_error}")
 
 
@@ -208,16 +255,28 @@ def parse_answer(content):
     return None
 
 
-def model_settings(env_path=".env"):
-    """Return (api_key, model) from the environment or .env; exit if missing or not a :free model."""
+def check_settings(env_path=".env"):
+    """Return (api_key, model); raise SettingsError if either is missing, or the model is not :free."""
     env = load_env(Path(env_path))
     api_key = os.environ.get("OPENROUTER_API_KEY") or env.get("OPENROUTER_API_KEY")
-    model = os.environ.get("OPENROUTER_MODEL") or env.get("OPENROUTER_MODEL") or DEFAULT_MODEL
+    model = os.environ.get("OPENROUTER_MODEL") or env.get("OPENROUTER_MODEL")
     if not api_key:
-        sys.exit(f"OPENROUTER_API_KEY is not set in {env_path} or the environment")
+        raise SettingsError(f"OPENROUTER_API_KEY is not set in the environment or {env_path}")
+    if not model:
+        raise SettingsError(f"OPENROUTER_MODEL is not set in the environment or {env_path}; "
+                            "set it to a free model id ending in ':free'")
     if not model.endswith(":free"):
-        sys.exit(f"OPENROUTER_MODEL must be a free model whose id ends in ':free', got {model!r}")
+        raise SettingsError(f"OPENROUTER_MODEL must be a free model whose id ends in ':free', got {model!r}")
+    deadline_seconds()
     return api_key, model
+
+
+def model_settings(env_path=".env"):
+    """Command-line form of check_settings: exit with the message instead of raising."""
+    try:
+        return check_settings(env_path)
+    except SettingsError as e:
+        sys.exit(str(e))
 
 
 def main(argv=None):
