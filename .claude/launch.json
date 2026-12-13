@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web-pager",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["web_pager.py", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}
