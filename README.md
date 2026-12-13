@@ -60,3 +60,6 @@ seven fields, the reason, any note, and the time from click to visible page. Eac
 `data/pages.csv`. One run at a time; `GET /health` answers `ok`. Stop it with Ctrl+C. If the port is
 taken, use `--port`. The server refuses to start, with a one-line reason, if the key or model
 setting is missing. In Claude Code, `.claude/launch.json` starts it as `web-pager`.
+
+`data/OUT-01_page.png` is a screenshot of a real OUT-01 run on this page (7,047 ms from click to
+visible page). `PROMPT.md` quotes the prompts the page was built from.
