@@ -38,3 +38,4 @@ to `data/pages.csv` with `elapsed_ms`: the time from loaded logs to printed page
 `PROMPT.md` quotes, word for word, the prompts Claude Code was given to build `page_outages.py`.
 `data/pages.csv` holds every real pager run so far, one row per outage per run, with the model used
 and `elapsed_ms`.
+The logs file only holds outage OUT-01, so `data/pages.csv` has OUT-01 rows only, one per run, each with that run's `elapsed_ms`.
