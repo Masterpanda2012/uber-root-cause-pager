@@ -14,3 +14,13 @@ ordered by first_error_timestamp. Only ERROR and FATAL rows count (added togethe
 INFO rows are ignored even when they carry an error code.
 
 Ordered by first error time so the service that failed first sits at the top, not the noisiest victim.
+
+## Find each outage's cause
+python find_causes.py data/uber_replayed_outage_error_logs.csv
+
+Sends each outage's log lines to the free OpenRouter model named by `OPENROUTER_MODEL` in `.env`
+(the id must end in `:free`), using the key in `OPENROUTER_API_KEY`. Writes `data/cause_picks.csv`:
+outage_id, city, cause_service and a one-line reason. Cause rule: the earliest failing upstream
+service beats the loudest one. Follow upstream_service back to a service with no upstream, and
+count early WARN lines as failure. The script also applies the rule itself and warns if the
+model disagrees.

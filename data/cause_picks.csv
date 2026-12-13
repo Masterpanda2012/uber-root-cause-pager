@@ -1,0 +1,2 @@
+outage_id,city,cause_service,reason
+OUT-01,Chicago,maps-geocode,"maps-geocode first failed at 2026-08-17T17:52:04 (WARN ERR_GEOCODE_LOOKUP_FAILED) and has no upstream_service, making it the root cause identified by tracing the upstream chain to its origin."
