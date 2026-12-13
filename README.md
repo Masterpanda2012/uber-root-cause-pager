@@ -36,6 +36,7 @@ to `data/pages.csv` with `elapsed_ms`: the time from loaded logs to printed page
 
 ## Prompts and saved pages
 `PROMPT.md` quotes, word for word, the prompts Claude Code was given to build `page_outages.py`.
-`data/pages.csv` holds every real pager run so far, one row per outage per run, with the model used
-and `elapsed_ms`.
+`data/pages.csv` holds six real pager runs with `meta/muse-ember-1.1:free`, one row per outage per run,
+with the model used and `elapsed_ms` (all under 60 seconds). An earlier 63,102 ms run with the slower
+`nvidia/nemotron-3.5-lightning:free` model was removed after the switch.
 The logs file only holds outage OUT-01, so `data/pages.csv` has OUT-01 rows only, one per run, each with that run's `elapsed_ms`.
