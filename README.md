@@ -24,3 +24,12 @@ outage_id, city, cause_service and a one-line reason. Cause rule: the earliest f
 service beats the loudest one. Follow upstream_service back to a service with no upstream, and
 count early WARN lines as failure. The script also applies the rule itself and warns if the
 model disagrees.
+
+## Page each outage's on-call team
+python page_outages.py data/uber_replayed_outage_error_logs.csv
+
+For each outage, gets the cause from the free model (or from a cause picks file with `--picks`), checks
+it against the cause rule, looks up the team in `data/team_map.csv` (service `*` is the fallback for
+unknown services) and prints a short page. If the model's cause differs from the rule, the rule's
+service is paged and the page asks a human to check. Nothing is sent anywhere. Each page is appended
+to `data/pages.csv` with `elapsed_ms`: the time from loaded logs to printed page, model call included.

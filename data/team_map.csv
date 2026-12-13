@@ -1,0 +1,8 @@
+service,oncall_team,contact
+dispatch-matching,Marketplace Dispatch,#oncall-marketplace-dispatch
+eta-routing,Routing and ETA,#oncall-routing-eta
+maps-geocode,Maps Platform,#oncall-maps-platform
+payment-auth,Payments Authorization,#oncall-payments-auth
+rider-app-gateway,Rider Edge,#oncall-rider-edge
+rider-auth-session,Identity and Access,#oncall-identity-access
+*,SRE Incident Command,#oncall-sre-incident-command

@@ -92,16 +92,23 @@ def outage_city(rows):
     return cities[0]
 
 
+def first_failures(rows):
+    """{service: (timestamp, severity)} of each service's first WARN, ERROR or FATAL line."""
+    first = {}
+    for row in rows:
+        severity = row["severity"].upper()
+        if severity in FAILURE_SEVERITIES and row["service"] not in first:
+            first[row["service"]] = (row["timestamp"], severity)
+    return first
+
+
 def rule_pick(rows):
     """Apply the cause rule directly, as a check on the model's answer."""
     upstreams = defaultdict(set)
-    first_failure = {}
     for row in rows:
-        service = row["service"]
         if row["upstream_service"]:
-            upstreams[service].add(row["upstream_service"])
-        if row["severity"].upper() in FAILURE_SEVERITIES and service not in first_failure:
-            first_failure[service] = row["timestamp"]
+            upstreams[row["service"]].add(row["upstream_service"])
+    first_failure = {service: ts for service, (ts, _) in first_failures(rows).items()}
 
     roots = set()
     stack, seen = list(first_failure), set()
@@ -201,6 +208,18 @@ def parse_answer(content):
     return None
 
 
+def model_settings(env_path=".env"):
+    """Return (api_key, model) from the environment or .env; exit if missing or not a :free model."""
+    env = load_env(Path(env_path))
+    api_key = os.environ.get("OPENROUTER_API_KEY") or env.get("OPENROUTER_API_KEY")
+    model = os.environ.get("OPENROUTER_MODEL") or env.get("OPENROUTER_MODEL") or DEFAULT_MODEL
+    if not api_key:
+        sys.exit(f"OPENROUTER_API_KEY is not set in {env_path} or the environment")
+    if not model.endswith(":free"):
+        sys.exit(f"OPENROUTER_MODEL must be a free model whose id ends in ':free', got {model!r}")
+    return api_key, model
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("csv_path", nargs="?", default="data/uber_replayed_outage_error_logs.csv")
@@ -208,13 +227,7 @@ def main(argv=None):
     parser.add_argument("--env", default=".env", help="file holding OPENROUTER_API_KEY")
     args = parser.parse_args(argv)
 
-    env = load_env(Path(args.env))
-    api_key = os.environ.get("OPENROUTER_API_KEY") or env.get("OPENROUTER_API_KEY")
-    model = os.environ.get("OPENROUTER_MODEL") or env.get("OPENROUTER_MODEL") or DEFAULT_MODEL
-    if not api_key:
-        sys.exit(f"OPENROUTER_API_KEY is not set in {args.env} or the environment")
-    if not model.endswith(":free"):
-        sys.exit(f"OPENROUTER_MODEL must be a free model whose id ends in ':free', got {model!r}")
+    api_key, model = model_settings(args.env)
 
     outages = read_outages(args.csv_path)
     print(f"{len(outages)} outage(s) in {args.csv_path}; asking {model}")
