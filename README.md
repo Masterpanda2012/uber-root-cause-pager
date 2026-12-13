@@ -40,9 +40,10 @@ to `data/pages.csv` with `elapsed_ms`: the time from loaded logs to printed page
 
 ## Prompts and saved pages
 `PROMPT.md` quotes, word for word, the prompts Claude Code was given to build `page_outages.py`.
-`data/pages.csv` holds six real pager runs with `meta/muse-ember-1.1:free`, one row per outage per run,
-with the model used and `elapsed_ms` (all under 60 seconds). An earlier 63,102 ms run with the slower
-`nvidia/nemotron-3.5-lightning:free` model was removed after the switch.
+`data/pages.csv` holds six real pager runs with `meta/muse-ember-1.1:free` and the reference team map,
+one row per outage per run, with the model used and `elapsed_ms` (6.5 to 7.9 seconds, all under 60).
+Every row pages Maps & ETA, Mei Chen. Earlier rows made with the old placeholder team map were replaced
+when the map changed; they remain in git history.
 The logs file only holds outage OUT-01, so `data/pages.csv` has OUT-01 rows only, one per run, each with that run's `elapsed_ms`.
 
 ## Web page
@@ -63,3 +64,13 @@ setting is missing. In Claude Code, `.claude/launch.json` starts it as `web-page
 
 `data/OUT-01_page.png` is a screenshot of a real OUT-01 run on this page (7,047 ms from click to
 visible page). `PROMPT.md` quotes the prompts the page was built from.
+
+## Rule override demo
+python demo_override.py [--outage OUT-01] [--claim dispatch-matching]
+
+Shows the cause-rule override catching a wrong cause. A real model can't be made to get a cause wrong
+on demand, so this replaces the model call with a scripted answer, by default naming the loudest
+service (`dispatch-matching` in OUT-01, 46 ERROR/FATAL lines), and runs the same `page_one()` code as
+the command line and web page on the real logs. The page goes to the rule's team (Maps & ETA for
+`maps-geocode`) with a `CHECK: the model said dispatch-matching, but the cause rule gives
+maps-geocode` note. It calls no model and writes nothing to `data/pages.csv`.
