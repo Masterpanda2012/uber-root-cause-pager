@@ -109,19 +109,19 @@ The page:
 1. python web_pager.py serves http://127.0.0.1:8000 (bind to 127.0.0.1 only; --port to change it).
 2. It shows a dropdown of every outage_id in the logs file (read from the file, not hardcoded), in
    file order, plus one Run button. The reviewer picks the outage, not the presenter.
-3. Clicking Run pages only the chosen outage, with a fresh model call every time. No caching, no
+1. Clicking Run pages only the chosen outage, with a fresh model call every time. No caching, no
    saved results, no reading data/pages.csv or data/cause_picks.csv to answer faster.
-4. While a run is in progress, disable the Run button and show "Running OUT-0X…". A double click
+1. While a run is in progress, disable the Run button and show "Running OUT-0X…". A double click
    or a second request must never produce a second page for the same run. On the server, allow
    one run at a time.
-5. When it finishes, show exactly these seven fields, labelled with exactly these names:
+1. When it finishes, show exactly these seven fields, labelled with exactly these names:
    outage_id, city, causing_service, owning_team, on_call_contact, first_error_timestamp,
    error_count. Below them, show the one-line reason, any "human should check" or
    "unmapped service" note, and elapsed_ms. Never show raw log lines.
-6. HTML-escape everything that came from the model or the logs.
-7. Any failure (model timeout, bad answer, HTTP error) must show a readable message on the page,
+1. HTML-escape everything that came from the model or the logs.
+2. Any failure (model timeout, bad answer, HTTP error) must show a readable message on the page,
    never a stack trace or a blank page, and the server must keep running.
-8. Append each run to data/pages.csv exactly as the command line does.
+1. Append each run to data/pages.csv exactly as the command line does.
 
 Time budget (the reviewer stopwatches from clicking Run until the page is visible, and each
 outage must finish in under 60 seconds):
@@ -157,7 +157,7 @@ web-pager and show me the diff. Don't push or open a PR until I say so.
 
 ```
 To start and open it:
-- python web_pager.py prints "Serving on http://127.0.0.1:<port>" once it is ready, and nothing
+- python web_pager.py prints "Serving on http://127.0.0.1:<port once it is ready, and nothing
   else is needed to start it.
 - Before serving, check OPENROUTER_API_KEY and OPENROUTER_MODEL (environment or .env), and that the
   model ends in ":free". If anything is missing or wrong, print a one-line error naming the setting
