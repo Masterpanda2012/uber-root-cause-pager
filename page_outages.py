@@ -21,7 +21,7 @@ import find_causes
 import summarize
 
 FALLBACK = "*"
-TEAM_FIELDS = ["service", "oncall_team", "contact"]
+TEAM_FIELDS = ["service", "owning_team", "on_call_contact"]
 PAGE_FIELD_NAMES = [
     "outage_id", "city", "causing_service", "owning_team", "on_call_contact",
     "first_error_timestamp", "error_count",
@@ -145,7 +145,7 @@ def page_one(outage_id, rows, teams, picks=None, api_key=None, model="", emit=No
     first_error, error_count = error_evidence(outage_id, rows, cause)
     fields = {
         "outage_id": outage_id, "city": city, "causing_service": cause,
-        "owning_team": team["oncall_team"], "on_call_contact": team["contact"],
+        "owning_team": team["owning_team"], "on_call_contact": team["on_call_contact"],
         "first_error_timestamp": first_error, "error_count": error_count,
     }
     notes = [n for n in (team_note, check_note) if n]
@@ -153,7 +153,7 @@ def page_one(outage_id, rows, teams, picks=None, api_key=None, model="", emit=No
     if emit:
         emit(page)
     record.update(
-        cause_service=cause, oncall_team=team["oncall_team"], contact=team["contact"],
+        cause_service=cause, oncall_team=team["owning_team"], contact=team["on_call_contact"],
         cause_source=source, elapsed_ms=round((time.perf_counter() - start) * 1000),
         page_text=page, fields=fields, reason=reason, notes=notes,
     )

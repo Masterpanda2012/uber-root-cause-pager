@@ -1,8 +1,8 @@
-service,oncall_team,contact
-dispatch-matching,Marketplace Dispatch,#oncall-marketplace-dispatch
-eta-routing,Routing and ETA,#oncall-routing-eta
-maps-geocode,Maps Platform,#oncall-maps-platform
-payment-auth,Payments Authorization,#oncall-payments-auth
-rider-app-gateway,Rider Edge,#oncall-rider-edge
-rider-auth-session,Identity and Access,#oncall-identity-access
-*,SRE Incident Command,#oncall-sre-incident-command
+service,owning_team,on_call_contact
+dispatch-matching,Dispatch & Matching,Aisha Bello
+eta-routing,Maps & ETA,Tomas Lindqvist
+maps-geocode,Maps & ETA,Mei Chen
+payment-auth,Payments,Rafael Moreno
+rider-auth-session,Identity & Access,Nadia Hassan
+rider-app-gateway,Rider App,Owen Fletcher
+*,Platform Reliability,Platform Reliability on-call
