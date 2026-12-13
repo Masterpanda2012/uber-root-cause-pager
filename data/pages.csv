@@ -1,37 +1,49 @@
 run_at,outage_id,city,cause_service,oncall_team,contact,cause_source,elapsed_ms,model,page_text,error
-2026-12-13T15:35:53-07:00,OUT-01,Chicago,maps-geocode,Maps Platform,#oncall-maps-platform,model,4823,meta/muse-ember-1.1:free,"PAGE OUT-01 Chicago
-To:    Maps Platform (#oncall-maps-platform)
-Cause: maps-geocode
-Why:   maps-geocode first failed at 2026-08-17T17:52:04 with a WARN, and following upstream_service from dispatch-matching to eta-routing to maps-geocode reaches maps-geocode, which has no upstream.
-First failure: 2026-08-17T17:52:04 (WARN)
-Errors: 11 ERROR/FATAL, top ERR_GEOCODE_LOOKUP_FAILED",
-2026-12-13T15:40:27-07:00,OUT-01,Chicago,maps-geocode,Maps Platform,#oncall-maps-platform,model,9198,meta/muse-ember-1.1:free,"PAGE OUT-01 Chicago
-To:    Maps Platform (#oncall-maps-platform)
-Cause: maps-geocode
-Why:   maps-geocode first failed with a WARN at 2026-08-17T17:52:04 and is the root of the chain rider-app-gateway depends on dispatch-matching depends on eta-routing depends on maps-geocode which has no upstream_service.
-First failure: 2026-08-17T17:52:04 (WARN)
-Errors: 11 ERROR/FATAL, top ERR_GEOCODE_LOOKUP_FAILED",
-2026-12-13T15:52:33-07:00,OUT-01,Chicago,maps-geocode,Maps Platform,#oncall-maps-platform,model,7383,meta/muse-ember-1.1:free,"PAGE OUT-01 Chicago
-To:    Maps Platform (#oncall-maps-platform)
-Cause: maps-geocode
-Why:   maps-geocode first failed with a WARN at 2026-08-17T17:52:04 and is the root of the chain rider-app-gateway depends on dispatch-matching depends on eta-routing depends on maps-geocode which has no upstream_service.
-First failure: 2026-08-17T17:52:04 (WARN)
-Errors: 11 ERROR/FATAL, top ERR_GEOCODE_LOOKUP_FAILED",
-2026-12-13T15:52:41-07:00,OUT-01,Chicago,maps-geocode,Maps Platform,#oncall-maps-platform,model,6264,meta/muse-ember-1.1:free,"PAGE OUT-01 Chicago
-To:    Maps Platform (#oncall-maps-platform)
-Cause: maps-geocode
-Why:   maps-geocode first failed with a WARN at 2026-08-17T17:52:04 and is the root of the chain rider-app-gateway depends on dispatch-matching depends on eta-routing depends on maps-geocode which has no upstream_service.
-First failure: 2026-08-17T17:52:04 (WARN)
-Errors: 11 ERROR/FATAL, top ERR_GEOCODE_LOOKUP_FAILED",
-2026-12-13T15:52:47-07:00,OUT-01,Chicago,maps-geocode,Maps Platform,#oncall-maps-platform,model,6123,meta/muse-ember-1.1:free,"PAGE OUT-01 Chicago
-To:    Maps Platform (#oncall-maps-platform)
-Cause: maps-geocode
-Why:   maps-geocode first failed with a WARN at 2026-08-17T17:52:04 and is the root of the chain rider-app-gateway depends on dispatch-matching depends on eta-routing depends on maps-geocode which has no upstream_service.
-First failure: 2026-08-17T17:52:04 (WARN)
-Errors: 11 ERROR/FATAL, top ERR_GEOCODE_LOOKUP_FAILED",
-2026-12-13T15:53:54-07:00,OUT-01,Chicago,maps-geocode,Maps Platform,#oncall-maps-platform,model,6691,meta/muse-ember-1.1:free,"PAGE OUT-01 Chicago
-To:    Maps Platform (#oncall-maps-platform)
-Cause: maps-geocode
-Why:   maps-geocode first failed with a WARN at 2026-08-17T17:52:04 and is the root of the chain rider-app-gateway depends on dispatch-matching depends on eta-routing depends on maps-geocode which has no upstream_service.
-First failure: 2026-08-17T17:52:04 (WARN)
-Errors: 11 ERROR/FATAL, top ERR_GEOCODE_LOOKUP_FAILED",
+2026-12-13T16:31:41-07:00,OUT-01,Chicago,maps-geocode,Maps & ETA,Mei Chen,model,7569,meta/muse-ember-1.1:free,"outage_id: OUT-01
+city: Chicago
+causing_service: maps-geocode
+owning_team: Maps & ETA
+on_call_contact: Mei Chen
+first_error_timestamp: 2026-08-17T18:05:44
+error_count: 11
+reason: maps-geocode first failed with a WARN at 2026-08-17T17:52:04, and dispatch-matching depends on eta-routing which depends on maps-geocode, so maps-geocode is the earliest failing root upstream.",
+2026-12-13T16:31:48-07:00,OUT-01,Chicago,maps-geocode,Maps & ETA,Mei Chen,model,7905,meta/muse-ember-1.1:free,"outage_id: OUT-01
+city: Chicago
+causing_service: maps-geocode
+owning_team: Maps & ETA
+on_call_contact: Mei Chen
+first_error_timestamp: 2026-08-17T18:05:44
+error_count: 11
+reason: maps-geocode first failed with a WARN at 2026-08-17T17:52:04 and is the root of the chain rider-app-gateway depends on dispatch-matching depends on eta-routing depends on maps-geocode which has no upstream_service.",
+2026-12-13T16:31:56-07:00,OUT-01,Chicago,maps-geocode,Maps & ETA,Mei Chen,model,7007,meta/muse-ember-1.1:free,"outage_id: OUT-01
+city: Chicago
+causing_service: maps-geocode
+owning_team: Maps & ETA
+on_call_contact: Mei Chen
+first_error_timestamp: 2026-08-17T18:05:44
+error_count: 11
+reason: maps-geocode first failed with a WARN at 2026-08-17T17:52:04 and is the root of the chain rider-app-gateway depends on dispatch-matching depends on eta-routing depends on maps-geocode which has no upstream_service.",
+2026-12-13T16:32:04-07:00,OUT-01,Chicago,maps-geocode,Maps & ETA,Mei Chen,model,6543,meta/muse-ember-1.1:free,"outage_id: OUT-01
+city: Chicago
+causing_service: maps-geocode
+owning_team: Maps & ETA
+on_call_contact: Mei Chen
+first_error_timestamp: 2026-08-17T18:05:44
+error_count: 11
+reason: maps-geocode first failed with a WARN at 2026-08-17T17:52:04 and is the root of the chain rider-app-gateway depends on dispatch-matching depends on eta-routing depends on maps-geocode which has no upstream_service.",
+2026-12-13T16:32:10-07:00,OUT-01,Chicago,maps-geocode,Maps & ETA,Mei Chen,model,7012,meta/muse-ember-1.1:free,"outage_id: OUT-01
+city: Chicago
+causing_service: maps-geocode
+owning_team: Maps & ETA
+on_call_contact: Mei Chen
+first_error_timestamp: 2026-08-17T18:05:44
+error_count: 11
+reason: maps-geocode first failed with a WARN at 2026-08-17T17:52:04 and is the root of the chain rider-app-gateway depends on dispatch-matching depends on eta-routing depends on maps-geocode which has no upstream_service.",
+2026-12-13T16:32:17-07:00,OUT-01,Chicago,maps-geocode,Maps & ETA,Mei Chen,model,6790,meta/muse-ember-1.1:free,"outage_id: OUT-01
+city: Chicago
+causing_service: maps-geocode
+owning_team: Maps & ETA
+on_call_contact: Mei Chen
+first_error_timestamp: 2026-08-17T18:05:44
+error_count: 11
+reason: maps-geocode first failed with a WARN at 2026-08-17T17:52:04 and is the root of the chain rider-app-gateway depends on dispatch-matching depends on eta-routing depends on maps-geocode which has no upstream_service.",
