@@ -1,7 +1,7 @@
-outage_id,city,service,error_count,first_error_timestamp
-OUT-01,Chicago,eta-routing,28,2026-08-17T18:02:11
-OUT-01,Chicago,dispatch-matching,46,2026-08-17T18:05:31
-OUT-01,Chicago,rider-app-gateway,24,2026-08-17T18:05:36
-OUT-01,Chicago,maps-geocode,11,2026-08-17T18:05:44
-OUT-01,Chicago,payment-auth,11,2026-08-17T18:05:51
-OUT-01,Chicago,rider-auth-session,11,2026-08-17T18:06:10
+outage_id,city,service,error_count,first_error_timestamp,last_error_timestamp,top_error_code,upstream_services
+OUT-01,Chicago,eta-routing,28,2026-08-17T18:02:11,2026-08-17T18:11:55,ERR_ROUTE_COMPUTE_FAILED,maps-geocode
+OUT-01,Chicago,dispatch-matching,46,2026-08-17T18:05:31,2026-08-17T18:11:53,ERR_UPSTREAM_TIMEOUT,eta-routing;payment-auth;rider-auth-session
+OUT-01,Chicago,rider-app-gateway,24,2026-08-17T18:05:36,2026-08-17T18:11:50,ERR_DEPENDENCY_UNAVAILABLE,dispatch-matching;rider-auth-session
+OUT-01,Chicago,maps-geocode,11,2026-08-17T18:05:44,2026-08-17T18:11:29,ERR_GEOCODE_LOOKUP_FAILED,
+OUT-01,Chicago,payment-auth,11,2026-08-17T18:05:51,2026-08-17T18:11:10,ERR_PAYMENT_DECLINED,
+OUT-01,Chicago,rider-auth-session,11,2026-08-17T18:06:10,2026-08-17T18:11:47,ERR_TOKEN_VALIDATION_FAILED,
