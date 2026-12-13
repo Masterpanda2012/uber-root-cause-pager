@@ -1,0 +1,19 @@
+run_at,outage_id,city,cause_service,oncall_team,contact,cause_source,elapsed_ms,model,page_text,error
+2026-12-13T15:29:21-07:00,OUT-01,Chicago,maps-geocode,Maps Platform,#oncall-maps-platform,model,63102,nvidia/nemotron-3.5-lightning:free,"PAGE OUT-01 Chicago
+To:    Maps Platform (#oncall-maps-platform)
+Cause: maps-geocode
+Why:   maps-geocode first failed at 2026-08-17T17:52:04 with WARN ERR_GEOCODE_LOOKUP_FAILED and has no upstream_service in any of its rows, making it the root cause service.
+First failure: 2026-08-17T17:52:04 (WARN)
+Errors: 11 ERROR/FATAL, top ERR_GEOCODE_LOOKUP_FAILED",
+2026-12-13T15:35:53-07:00,OUT-01,Chicago,maps-geocode,Maps Platform,#oncall-maps-platform,model,4823,meta/muse-ember-1.1:free,"PAGE OUT-01 Chicago
+To:    Maps Platform (#oncall-maps-platform)
+Cause: maps-geocode
+Why:   maps-geocode first failed at 2026-08-17T17:52:04 with a WARN, and following upstream_service from dispatch-matching to eta-routing to maps-geocode reaches maps-geocode, which has no upstream.
+First failure: 2026-08-17T17:52:04 (WARN)
+Errors: 11 ERROR/FATAL, top ERR_GEOCODE_LOOKUP_FAILED",
+2026-12-13T15:40:27-07:00,OUT-01,Chicago,maps-geocode,Maps Platform,#oncall-maps-platform,model,9198,meta/muse-ember-1.1:free,"PAGE OUT-01 Chicago
+To:    Maps Platform (#oncall-maps-platform)
+Cause: maps-geocode
+Why:   maps-geocode first failed with a WARN at 2026-08-17T17:52:04 and is the root of the chain rider-app-gateway depends on dispatch-matching depends on eta-routing depends on maps-geocode which has no upstream_service.
+First failure: 2026-08-17T17:52:04 (WARN)
+Errors: 11 ERROR/FATAL, top ERR_GEOCODE_LOOKUP_FAILED",

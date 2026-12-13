@@ -33,3 +33,8 @@ it against the cause rule, looks up the team in `data/team_map.csv` (service `*`
 unknown services) and prints a short page. If the model's cause differs from the rule, the rule's
 service is paged and the page asks a human to check. Nothing is sent anywhere. Each page is appended
 to `data/pages.csv` with `elapsed_ms`: the time from loaded logs to printed page, model call included.
+
+## Prompts and saved pages
+`PROMPT.md` quotes, word for word, the prompts Claude Code was given to build `page_outages.py`.
+`data/pages.csv` holds every real pager run so far, one row per outage per run, with the model used
+and `elapsed_ms`.
